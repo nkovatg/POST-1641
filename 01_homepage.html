@@ -396,6 +396,7 @@ img{display:block}
 .pin-wrap.collapsed{max-width:0;margin-right:0;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.pin-wrap{transition:none}}
 .nearyou .head .see{margin-left:auto!important}
+.nearyou .head .see{align-self:flex-end}.m .nearyou .titlerow{align-items:flex-end}
 .nearyou .ny-body{margin-top:24px;height:305px;position:relative}
 .m .nearyou .head{flex-direction:column;align-items:stretch;gap:16px;height:auto}
 .m .nearyou .titlerow{display:flex;justify-content:space-between;align-items:center}
@@ -908,11 +909,70 @@ label[data-shrink="false"] + .MuiInputBase-formControl .mui-mn570x:focus::-webki
 #ci-card .grp.fg>.lockrow{flex:0 0 100%;padding:6px 18px 8px}
 #ci-card .grp.fg>.lockrow .lockhint{display:block;width:100%;text-align:center;box-sizing:border-box}
 .proto-reset{text-decoration:none;box-sizing:border-box}</style>
-<style id="fb-style">.side a.proto-reset{text-decoration:none}.side #resetBtn{margin-top:16px}</style>
+<style id="fb-style">.ci-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.ci-head h6{margin:0}.ci-head .sw-row{width:auto;padding:0;background:none;border-radius:99px}
+#ci-hl .m{border-color:rgba(246,178,107,.55)}
+#ci-hl .p{border-color:rgba(147,196,125,.6);background:rgba(111,168,220,.55);background-clip:content-box}
+#ci-hl .o{outline:2px solid #5a00ff;background:rgba(90,0,255,.12)}
+.side a.proto-reset{text-decoration:none}.side #resetBtn{margin-top:16px}</style>
+<style id="ui-skin">
+/* code inspect card: same skin as the header and sidebar */
+#ci-card{background:#fff;color:#140b2e;border-color:#e3dcf3;border-radius:0;box-shadow:0 14px 44px rgba(20,11,46,.22)}
+#ci-card .lib,#ci-card .badge,#ci-card .lockhint,#ci-card .chips span,#ci-card .warn,#ci-card .depb{border-radius:0}
+#ci-card .hd,#ci-card .grp{border-bottom-color:#e3dcf3}
+#ci-card .nm,#ci-card .nm b,#ci-card .val,#ci-card .fg .v,#ci-card .fgname,#ci-card .muin,#ci-card .fgname .lk,#ci-card .muin .lk{color:#140b2e}
+#ci-card .tagl,#ci-card .path,#ci-card .el{color:#6b6486}
+#ci-card .el code{color:#140b2e}
+#ci-card h6,#ci-card .k,#ci-card .k.st,#ci-card .why,#ci-card .fgmeta,#ci-card .fg em,#ci-card .t em,#ci-card .t .pre,#ci-card .t .more,#ci-card .ft,#ci-card .livesrc{color:#4b4466}
+#ci-card .lib,#ci-card .badge{background:#fff;color:#5a00ff;box-shadow:inset 0 0 0 1px #e3dcf3}
+#ci-card .chips span{background:#fff;color:#140b2e}
+#ci-card .sw{box-shadow:inset 0 0 0 1px rgba(20,11,46,.25)}
+#ci-card .t code,#ci-card .fg code,#ci-card .fgmeta code,#ci-card .lk{color:#5a00ff}
+#ci-card .t code.prim{color:#6b6486}
+#ci-card .t code.alt{color:#7a3dff}
+#ci-card .t code.weak,#ci-card .t code.approx{color:#7a3dff;opacity:.85}
+#ci-card .fgname .lk,#ci-card .muin .lk{text-decoration-color:#5a00ff}
+#ci-card .t .none,#ci-card .fg .none,#ci-card .t em.amb,#ci-card .livesrc.amb{color:#b45309}
+#ci-card .warn{background:#fff2e9;color:#b45309}
+#ci-card .lockhint{background:#f6f1ff;color:#5a00ff;box-shadow:inset 0 0 0 1px #e3dcf3}
+#ci-card.locked{border-color:#5a00ff}
+#ci-card.locked .lockhint{background:#5a00ff;color:#fff}
+#ci-card .depb{background:#feeeee;color:#b93e3e}
+/* prototype header + sidebar skin (colours only): light blue bar, lilac panel, ATG purple accents */
+html body{background:#f6f1ff}
+.stage{overflow:visible}
+.window{box-shadow:0 0 0 1px rgba(20,11,46,.12)}
+.device{background:linear-gradient(135deg,#e4e5e8,#b9bbc0 50%,#dcdde0);box-shadow:inset 0 0 0 2px #9a9ca2}
+.proto-title .jira-badge{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:10px;padding:2px 11px;border-radius:99px;background:#fff;color:#5a00ff;box-shadow:inset 0 0 0 1px #c4a3ff;font-size:13px;font-weight:400;line-height:20px;text-decoration:none}
+.proto-title .jira-badge:hover{background:#f1eaff;color:#3a00a3}
+.proto-bar{background:#f6f1ff;color:#140b2e;border-bottom:1px solid #e3dcf3}
+.proto-title span{color:#4b4466}
+.seg{background:#fff;box-shadow:inset 0 0 0 1px #5a00ff}
+.seg button{color:#5a00ff}
+.seg button:hover{color:#3a00a3;background:#f1eaff}
+.seg button[aria-pressed="true"]{background:#5a00ff;color:#fff}
+.side{background:#f6f1ff;border-left:1px solid #e3dcf3;color:#140b2e}
+.side section{border-bottom-color:#e3dcf3}
+.side .side-foot{border-top-color:#e3dcf3}
+.side h6{color:#4b4466}
+.side p{color:#6b6486}
+.proto-select{background:#fff;color:#140b2e;box-shadow:inset 0 0 0 1px #5a00ff}
+.chip{background:#fff;color:#140b2e;box-shadow:inset 0 0 0 1px #e3dcf3}
+.sw-row{background:#fff;color:#140b2e;box-shadow:inset 0 0 0 1px #e3dcf3}
+.sw-row:hover,.sw-row[aria-checked="true"]{color:#140b2e}
+.sw-track{background:#9a93b3}
+.side .sw-row[aria-checked="true"] .sw-track{background:#5a00ff}
+.ci-head .sw-row{background:none;box-shadow:none}
+.side .seg{box-shadow:inset 0 0 0 1px #5a00ff}
+.side .seg-col button[aria-pressed="false"]{box-shadow:inset 0 0 0 1px #d9d4e6}
+/* current state: no white shapes behind the rows */
+.chip{background:none;box-shadow:none;padding:2px 0}
+#resetBtn{margin-top:0!important}
+.side .ci-head{margin-bottom:0}
+</style>
 </head>
 <body>
 <header class="proto-bar">
-  <div class="proto-title"><b>Near you · location personalisation</b><span>POST-1641 prototype · atgtickets.com homepage</span></div>
+  <div class="proto-title"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1641" target="_blank" rel="noopener" aria-label="Jira ticket POST-1641 (opens Jira in a new tab)">Jira ticket: POST-1641<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <div class="proto-center"><div class="proto-group" role="group" aria-label="Device">
     <div class="seg" id="deviceSeg">
       <button data-device="desktop" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop</button>
@@ -920,17 +980,17 @@ label[data-shrink="false"] + .MuiInputBase-formControl .mui-mn570x:focus::-webki
     </div>
   </div>
   </div>
-  <div class="proto-title" style="visibility:hidden" aria-hidden="true"><b>Near you · location personalisation</b><span>POST-1641 prototype · atgtickets.com homepage</span></div>
+  <div class="proto-title" style="visibility:hidden" aria-hidden="true"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1641" tabindex="-1">Jira ticket: POST-1641<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
 </header>
 <aside class="side" aria-label="Prototype settings">
   <section><h6>Browser</h6>
+    <p style="margin:0 0 10px">Changes the native location prompt and browser UI.</p>
     <div class="seg seg-col" id="browserSeg">
       <button data-browser="chrome" aria-pressed="true">Chrome</button>
       <button data-browser="safari" aria-pressed="false">Safari</button>
       <button data-browser="firefox" aria-pressed="false">Firefox</button>
       <button data-browser="edge" aria-pressed="false">Edge</button>
-    </div>
-    <p>Changes the native location prompt and browser UI.</p></section>
+    </div></section>
   <section id="btnModeSec" hidden><h6>Locate-me button</h6>
     <div class="seg seg-col" id="btnModeSeg" style="grid-template-columns:1fr">
       <button data-mode="pin" aria-pressed="true">Standard pin (all browsers)</button>
@@ -938,11 +998,10 @@ label[data-shrink="false"] + .MuiInputBase-formControl .mui-mn570x:focus::-webki
     </div>
     <p id="btnModeNote">Chrome draws its own “Use location” button. If the user blocked location, tapping it opens Chrome’s recovery prompt on the page. Prompt shown here is illustrative – check it on Chrome 144+.</p></section>
   <section><h6>Current state</h6><div class="proto-status" id="status"></div></section>
-  <section><h6>Code inspect</h6>
-    <button class="sw-row" id="inspectSw" role="switch" aria-checked="false"><span>Inspect on hover</span><span class="sw-track"><i></i></span></button>
-    <p>Hover any element on the page to see its component, CSS and design-token mapping.</p>
-    <button class="proto-reset" id="resetBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset prototype</button>
-    <p>Clears location, permission and selections — back to a first visit.</p></section>
+  <section><div class="ci-head"><h6>Code inspect</h6>
+    <button class="sw-row" id="inspectSw" role="switch" aria-checked="false" aria-label="Inspect on hover"><span class="sw-track"><i></i></span></button></div></section>
+  <section>
+    <button class="proto-reset" id="resetBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset prototype</button></section>
   <section class="side-foot"><a class="proto-reset" id="fbBtn" href="slack://user?team=TBN5GCRD3&amp;id=U08KW5R8WEP"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Questions? Feedback?</a>
   <p>Sends a DM over Slack</p></section>
 </aside>
@@ -1843,6 +1902,8 @@ const byLen=(a,b)=>a.split('.').length-b.split('.').length||a.localeCompare(b);
 const STATE=/\.(hovered|pressed|disabled|selected|focused)\./;
 const byRank=(a,b)=>(STATE.test(a)-STATE.test(b))||byLen(a,b);
 let on=false,cur=null,mx=-1,my=-1,raf=0;
+/* inspect only the additions to the live atgtickets.com page; everything else is left un-inspected (overlays hidden, not removed) */
+const ADDITIONS='.nearyou,.ny-menu,[data-menu],.bd-snackbar,.mini-pop,.geo-el,.pin-wrap';
 
 const card=document.createElement('div'); card.id='ci-card'; card.hidden=true; card.setAttribute('aria-hidden','true');
 const hl=document.createElement('div'); hl.id='ci-hl'; hl.hidden=true; hl.setAttribute('aria-hidden','true');
@@ -2080,6 +2141,8 @@ function nearestTok(r,l,prop){
     const c=parseColor(r.sw||''); if(!c||c.a<1) return null;
     const ctx=r.k==='background'?'bg':(prop==='border-color'||prop==='border'||r.k==='icon colour')?'line':'text';
     const rgb=hx=>[1,3,5].map(i=>parseInt(hx.slice(i,i+2),16)), a=rgb(c.hex);
+    /* brand-purple icons (prod ships #4400bf etc.): the design-system token for a purple icon is the resting primary decoration */
+    if(r.k==='icon colour'&&a[0]<=0x60&&a[1]<=0x20&&a[2]>=0x90){ const P=TOK.c.find(t=>t[0]==='color.decoration.significance.resting.primary'); if(P) return {n:P[0],k:'near',val:P[1],mine:c.hex}; }
     let best=null,bd=1e9;
     TOK.c.forEach(([n,hx])=>{ if(n.startsWith('primitives.')||!CTX[ctx].some(p=>n.startsWith(p))) return; const b=rgb(hx), d=Math.max(...a.map((v,i)=>Math.abs(v-b[i]))); if(d<bd||(d===bd&&best&&byRank(n,best[0])<0)){ bd=d; best=[n,hx]; } });
     return best&&bd<=12?{n:best[0],k:'near',val:best[1],mine:c.hex}:null;
@@ -2163,7 +2226,7 @@ function figUrl(name){ const o=ORIG[name]; return o?{url:'https://www.figma.com/
 const lnk=(url,txt)=>'<a class="lk" href="'+h(url)+'" target="_blank" rel="noopener">'+h(txt)+' ↗</a>';
 
 /* ---------- rendering ---------- */
-const tokHtml=t=>t.k==='near'?`<code class="sem">${h(t.n).replace(/\./g,'.<wbr>')}</code><span class="livesrc amb">Prod uses ${h(t.mine)} (${h(t.src)}), suggested token is ${h(t.val)}</span>`:t.k==='ds'?`${t.ref?`<a class="lk tkl" href="${h(t.ref)}" target="_blank" rel="noopener">`:''}<code class="sem">${h(t.n).replace(/\./g,'.<wbr>')}</code>${t.ref?' ↗</a>':''} <em>component token</em>`:t.k==='dsdiff'?`<code class="sem">${h(t.n).replace(/\./g,'.<wbr>')}</code> <em class="amb">Token value: ${h(t.note)} · this element: ${h(t.mine)}</em>`:t.k==='more'?`<span class="more">${h(t.n)}</span>`
+const tokHtml=t=>t.k==='near'?`<code class="sem">${h(t.n).replace(/\./g,'.<wbr>')}</code><span class="livesrc amb">Closest match, not exact: token is ${h(t.val)}, live site uses ${h(t.mine)}</span>`:t.k==='ds'?`${t.ref?`<a class="lk tkl" href="${h(t.ref)}" target="_blank" rel="noopener">`:''}<code class="sem">${h(t.n).replace(/\./g,'.<wbr>')}</code>${t.ref?' ↗</a>':''} <em>component token</em>`:t.k==='dsdiff'?`<code class="sem">${h(t.n).replace(/\./g,'.<wbr>')}</code> <em class="amb">Token value: ${h(t.note)} · this element: ${h(t.mine)}</em>`:t.k==='more'?`<span class="more">${h(t.n)}</span>`
   :`<code class="${t.k}">${h(t.n).replace(/\./g,'.<wbr>')}</code>`+(t.k==='weak'?' <em>other role</em>':t.k==='approx'?' <em>fallbacks differ</em>':'');
 /* what a colour token is meant for, read from its name */
 const WORD={base:'default',mid:'level 2',low:'level 3',lower:'level 4',lowest:'level 5',inverted:'on dark',significance:'emphasis',sentiment:'status',resting:'resting',hovered:'hover',pressed:'pressed',selected:'selected',disabled:'disabled',focused:'focus',focussed:'focus',onSurface:'on a colour fill',onInvertedSurface:'on a dark fill',invertedSurface:'on a dark fill',headings:'headings',levels:'tint',alpha:'transparent',gradients:'gradient',exceptions:'exception'};
@@ -2290,7 +2353,7 @@ function hide(){ cur=null; card.hidden=true; hl.hidden=true; }
 function pick(t){
   if(locked) return;
   const site=document.getElementById('site');
-  if(!on||!site||!t||t===site||!site.contains(t)){ hide(); return; }
+  if(!on||!site||!t||t===site||!site.contains(t)||!t.closest(ADDITIONS)){ hide(); return; }
   let el=t.closest('svg')||t;
   while(el!==site&&!el.getClientRects().length) el=el.parentElement;   // display:contents
   if(el===site){ hide(); return; }
