@@ -942,8 +942,8 @@ html body{background:#f6f1ff}
 .stage{overflow:visible}
 .window{box-shadow:0 0 0 1px rgba(20,11,46,.12)}
 .device{background:linear-gradient(135deg,#e4e5e8,#b9bbc0 50%,#dcdde0);box-shadow:inset 0 0 0 2px #9a9ca2}
-.proto-title .jira-badge{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:10px;padding:2px 11px;border-radius:99px;background:#fff;color:#5a00ff;box-shadow:inset 0 0 0 1px #c4a3ff;font-size:13px;font-weight:400;line-height:20px;text-decoration:none}
-.proto-title .jira-badge:hover{background:#f1eaff;color:#3a00a3}
+.proto-title .jira-badge{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:6px;color:#5a00ff;font-size:13px;font-weight:400;line-height:20px;text-decoration:underline;text-underline-offset:2px}
+.proto-title .jira-badge:hover{color:#3a00a3}#stateSec,#resetSec{border-bottom:0}.side .side-foot{border-top:0}
 .proto-bar{background:#f6f1ff;color:#140b2e;border-bottom:1px solid #e3dcf3}
 .proto-title span{color:#4b4466}
 .seg{background:#fff;box-shadow:inset 0 0 0 1px #5a00ff}
@@ -983,6 +983,8 @@ html body{background:#f6f1ff}
   <div class="proto-title" style="visibility:hidden" aria-hidden="true"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1641" tabindex="-1">Jira ticket: POST-1641<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
 </header>
 <aside class="side" aria-label="Prototype settings">
+  <section><div class="ci-head"><h6>Code inspect</h6>
+    <button class="sw-row" id="inspectSw" role="switch" aria-checked="false" aria-label="Inspect on hover"><span class="sw-track"><i></i></span></button></div></section>
   <section><h6>Browser</h6>
     <p style="margin:0 0 10px">Changes the native location prompt and browser UI.</p>
     <div class="seg seg-col" id="browserSeg">
@@ -997,10 +999,8 @@ html body{background:#f6f1ff}
       <button data-mode="pepc" aria-pressed="false">Chrome 144+ &lt;geolocation&gt;</button>
     </div>
     <p id="btnModeNote">Chrome draws its own “Use location” button. If the user blocked location, tapping it opens Chrome’s recovery prompt on the page. Prompt shown here is illustrative – check it on Chrome 144+.</p></section>
-  <section><h6>Current state</h6><div class="proto-status" id="status"></div></section>
-  <section><div class="ci-head"><h6>Code inspect</h6>
-    <button class="sw-row" id="inspectSw" role="switch" aria-checked="false" aria-label="Inspect on hover"><span class="sw-track"><i></i></span></button></div></section>
-  <section>
+  <section id="stateSec"><h6>Current state</h6><div class="proto-status" id="status"></div></section>
+  <section id="resetSec">
     <button class="proto-reset" id="resetBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset prototype</button></section>
   <section class="side-foot"><a class="proto-reset" id="fbBtn" href="slack://user?team=TBN5GCRD3&amp;id=U08KW5R8WEP"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Questions? Feedback?</a>
   <p>Sends a DM over Slack</p></section>
@@ -1152,12 +1152,12 @@ const TABS=[['All',null],['Plays','plays'],['Musicals','musicals'],['Comedy','co
 const START = {};
 const initial = () => Object.assign(_base(), START);
 const _base = () => ({
-  device:S?.device||'desktop', browser:S?.browser||'chrome', btnMode:'pin', simLoc:'',   // '' = device location not set yet
+  device:S?.device||'desktop', browser:S?.browser||'chrome', btnMode:'pin', simLoc:'London & West End',   // '' = device location not set yet
   page:'home',
-  perm:'prompt',          // prompt | granted-once | granted-always | denied
+  perm:'granted-always',  // prompt | granted-once | granted-always | denied
   geo:'idle',             // idle | asking | locating
-  source:null,            // 'geo' | 'manual'
-  sel:[],                 // selected location names
+  source:'geo',           // 'geo' | 'manual'
+  sel:['London & West End'],     // selected location names
   menu:null,              // {where:'home'|'srp', temp:[], order:[], q:''}
   prompt:false, ffRemember:false,
   notice:false, tab:'All', miniPop:false
@@ -1277,7 +1277,7 @@ function NearYou(){
   const usingGeo=S.source==='geo'&&set&&!loading;
   const pepc=usePepc(), blocked=S.perm==='denied';
   /* hide the locate button once the user has allowed location and it has been found (pin stays, with spinner, while locating) */
-  const pinHidden=(S.perm==='granted-once'||S.perm==='granted-always') && !loading && set;
+  const pinHidden=true;   /* geo-located by default: no locate button, change location via the dropdown */
   const anim=pinHidden!==lastPinHidden && lastPinHidden!==null;   // state changed since last render → animate
   pinAnim=anim?(pinHidden?'out':'in'):null; lastPinHidden=pinHidden;
   const wrapCls=anim?(pinHidden?'':'collapsed'):(pinHidden?'collapsed':'');
@@ -1576,9 +1576,16 @@ function toast(msg){
 function scrollTop(){const v=document.getElementById('viewport'); if(v) v.scrollTop=0;}
 
 /* ==================== behaviour ==================== */
+/* approx. lat/lon of each location, used to sort the list nearest-first from the device location */
+const COORD={'Aylesbury':[51.816,-0.808],'Birmingham':[52.486,-1.890],'Brighton':[50.822,-0.137],'Bristol':[51.454,-2.588],'Edinburgh':[55.953,-3.189],'Folkestone':[51.081,1.166],'Glasgow':[55.864,-4.252],'Leeds':[53.800,-1.549],'Liverpool':[53.408,-2.992],'London & West End':[51.512,-0.122],'Manchester':[53.481,-2.243],'Milton Keynes':[52.041,-0.759],'Newcastle':[54.978,-1.618],'Nottingham':[52.954,-1.150],'Oxford':[51.752,-1.258],'Richmond':[51.461,-0.303],'Sheffield':[53.381,-1.470],'Stockton':[54.570,-1.318],'Stoke-on-Trent':[53.002,-2.179],'Sunderland':[54.906,-1.381],'Swansea':[51.621,-3.944],'Torquay':[50.462,-3.525],'Wales':[52.130,-3.780],'Wimbledon':[51.421,-0.206],'Woking':[51.319,-0.559],'York':[53.959,-1.081]};
+function kmBetween(a,b){const r=x=>x*Math.PI/180,dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 12742*Math.asin(Math.sqrt(h));}
+function byDistance(){
+  const from=COORD[S.simLoc]; if(!from) return LOCS.map(l=>l.name);
+  return LOCS.map(l=>l.name).sort((a,b)=>kmBetween(from,COORD[a]||from)-kmBetween(from,COORD[b]||from));
+}
 function openMenu(where){
   const sel=[...S.sel];
-  const order=[...sel, ...LOCS.map(l=>l.name).filter(n=>!sel.includes(n))]; // selected move to top
+  const order=[...sel, ...byDistance().filter(n=>!sel.includes(n))]; // selected move to top, the rest nearest-first from the device location
   S.menu={where,temp:[...sel],order,q:''};
 }
 /* <> Snackbar – Backdrop (Content=Long: up to 2 lines, #0d0d0d, radius 4, 12/16 padding, 16/24 Regular #f0f0f0) */
@@ -2383,10 +2390,10 @@ document.addEventListener('keydown',e=>{
 function setOn(v){
   on=!!v; sw.setAttribute('aria-checked',on);
   if(!on){ locked=false; card.classList.remove('locked'); hide(); } else schedule();
-  try{localStorage.setItem('proto.codeInspect',on?'1':'');}catch(e){}
+  try{localStorage.setItem('proto.codeInspect',on?'1':'0');}catch(e){}
 }
 sw.addEventListener('click',()=>setOn(!on));
-try{ if(localStorage.getItem('proto.codeInspect')==='1') setOn(true); }catch(e){}
+try{ if(localStorage.getItem('proto.codeInspect')!=='0') setOn(true); }catch(e){ setOn(true); }
 })();
 
 render();
