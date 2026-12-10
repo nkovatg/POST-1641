@@ -2041,7 +2041,7 @@ function rowsFor(el,cs,r,sc){
   else if(cs.backgroundImage&&cs.backgroundImage!=='none') rows.push({k:'background',v:/gradient/.test(cs.backgroundImage)?'gradient':'image'});
   /* border */
   const S=['Top','Right','Bottom','Left'];
-  const sd=S.map(s=>({s,w:parseFloat(cs['border'+s+'Width']),st:cs['border'+s+'Style'],c:cs['border'+s+'Color']})).map(o=>(o.st==='none'||o.st==='hidden'||!o.w)?null:o);
+  const sd=S.map(s=>({s,w:parseFloat(cs['border'+s+'Width']),st:cs['border'+s+'Style'],c:cs['border'+s+'Color']})).map(o=>(o.st==='none'||o.st==='hidden'||!o.w||(parseColor(o.c)||{}).a===0)?null:o);   /* fully transparent borders aren't real borders */
   const groups={};
   sd.forEach(o=>{ if(!o) return; const k=o.w+'|'+o.st+'|'+o.c; (groups[k]=groups[k]||{o,sides:[]}).sides.push(o.s); });
   if(!(/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)&&el.getAttribute('aria-hidden')==='true')) Object.values(groups).forEach(g=>{
@@ -2061,7 +2061,7 @@ function rowsFor(el,cs,r,sc){
   if(!rad.every(v=>v==='0px')){
     if(rad.some(v=>v.includes('%'))) rows.push({k:'radius',v:collapse(rad)});
     else {
-      const nums=rad.map(parseFloat), ex=TOK.rx.filter(t=>t[1]===nums.join(' ')).map(t=>t[0]);
+      const nums=rad.map(parseFloat), same=nums.every(n=>n===nums[0]), ex=same?[]:TOK.rx.filter(t=>t[1]===nums.join(' ')).map(t=>t[0]);   /* uniform radius → borderRadius.s/m/…, not the 4 4 4 4 'exceptions' token */
       let lines;
       if(ex.length) lines=[{toks:listToks(ex,1)}];
       else { const uniq=[...new Set(nums.filter(n=>n))]; lines=uniq.map(n=>{const hits=TOK.r.filter(t=>t[1]===n).map(t=>t[0]); return {pre:uniq.length>1?n+'px →':'',toks:hits.length?listToks(hits,2):[]};}); }
@@ -2361,6 +2361,7 @@ function pick(t){
   if(locked) return;
   const site=document.getElementById('site');
   if(!on||!site||!t||t===site||!site.contains(t)||!t.closest(ADDITIONS)){ hide(); return; }
+  if(t.matches&&t.matches('.MuiCheckbox-root input')){ const sv=t.closest('.MuiCheckbox-root').querySelector('svg'); if(sv) t=sv; }   /* hidden native input sits over the checkbox icon */
   let el=t.closest('svg')||t;
   while(el!==site&&!el.getClientRects().length) el=el.parentElement;   // display:contents
   if(el===site){ hide(); return; }
