@@ -943,6 +943,17 @@ html body{background:#f6f1ff}
 .window{box-shadow:0 0 0 1px rgba(20,11,46,.12)}
 .device{background:linear-gradient(135deg,#e4e5e8,#b9bbc0 50%,#dcdde0);box-shadow:inset 0 0 0 2px #9a9ca2}
 .proto-title .jira-badge{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;margin-top:6px;color:#5a00ff;font-size:13px;font-weight:400;line-height:20px;text-decoration:underline;text-underline-offset:2px}
+.proto-title .jira-row{display:flex;align-items:center;gap:8px;align-self:flex-start;margin-top:6px}.proto-title .jira-row .jira-badge{margin-top:0}.jira-status{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:12px;line-height:20px;white-space:nowrap}/* badge colours and weight as in the POST-1826 prototype */
+.jira-status{background:#eceaf2;color:#3b3552;font-weight:600}.jira-status[data-cat="new"]{background:#eceaf2;color:#3b3552}.jira-status[data-cat="indeterminate"]{background:#fff2d6;color:#7a4b00}.jira-status[data-cat="done"]{background:#e3f6e8;color:#14612c}.jira-status[data-cat="blocked"]{background:#fdeaea;color:#a1241f}.proto-title .jira-rows{display:flex;flex-direction:column;align-items:flex-start;gap:4px;align-self:flex-start;margin-top:6px}.proto-title .jira-rows .jira-row{margin-top:0}.proto-title .jira-row[hidden]{display:none}@media (min-width:901px){.proto-bar{height:84px}.side,.stage{top:84px}}@media (min-width:901px){.proto-bar{height:72px}.side,.stage{top:72px}}
+.proto-bar .proto-title{flex:1}.proto-bar .proto-title b{font-size:22px;line-height:28px;font-weight:600}
+.proto-bar .proto-title span{display:block;margin-top:2px;font-size:12px;line-height:16px;font-weight:400;color:#4b4466}
+.proto-tickets{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end}
+.proto-tickets .jira-rows{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.proto-tickets .jira-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap}
+.proto-tickets .jira-row[hidden]{display:none}
+.proto-tickets .jira-badge{display:inline-flex;align-items:center;gap:5px;color:#5a00ff;font-size:13px;font-weight:400;line-height:20px;text-decoration:underline;text-underline-offset:2px}
+.proto-tickets .jira-badge:hover{color:#3a00a3}
+@media (max-width:900px){.proto-tickets{display:none}}
 .proto-title .jira-badge:hover{color:#3a00a3}#stateSec,#resetSec{border-bottom:0}.side .side-foot{border-top:0}
 .proto-bar{background:#f6f1ff;color:#140b2e;border-bottom:1px solid #e3dcf3}
 .proto-title span{color:#4b4466}
@@ -969,23 +980,33 @@ html body{background:#f6f1ff}
 #resetBtn{margin-top:0!important}
 .side .ci-head{margin-bottom:0}
 </style>
+<style id="proto-header-spacing">
+/* Prototype header spacing: identical block in POST-1826 v1, POST-1971 v1 and POST-1641 v2. Change all three together. */
+html .proto-bar{height:72px;padding:0 20px;gap:24px;justify-content:space-between}
+html .side,html .stage{top:72px}
+html .proto-bar .proto-title:not(.proto-tickets){flex:1;gap:2px}
+html .proto-bar .proto-title:not(.proto-tickets) b{font-size:22px;line-height:28px}
+html .proto-bar .proto-title:not(.proto-tickets) b+span{display:block;margin:0;font-size:12px;line-height:16px;color:#4b4466}
+html .proto-bar .proto-tickets{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin:0 0 0 auto;line-height:20px}
+html .proto-bar .proto-tickets .jira-row{margin:0;gap:8px}
+html .proto-bar .proto-tickets .jira-row .jira-badge{margin:0}
+@media (max-width:900px){html .proto-bar .proto-tickets{display:none}}
+</style>
 </head>
 <body>
 <header class="proto-bar">
-  <div class="proto-title"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1641" target="_blank" rel="noopener" aria-label="Jira ticket POST-1641 (opens Jira in a new tab)">Jira ticket: POST-1641<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
-  <div class="proto-center"><div class="proto-group" role="group" aria-label="Device">
-    <div class="seg" id="deviceSeg">
-      <button data-device="desktop" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop</button>
-      <button data-device="mobile" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mobile</button>
-    </div>
-  </div>
-  </div>
-  <div class="proto-title" style="visibility:hidden" aria-hidden="true"><b>Near you · location personalisation</b><a class="jira-badge" href="https://ambassadors.atlassian.net/browse/POST-1641" tabindex="-1">Jira ticket: POST-1641<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div class="proto-title"><b>Near you carousel (Auto locate)</b><span>(Martech: Personalisation - Location)</span></div>
+  <div class="proto-tickets"><span class="jira-rows"><span class="jira-row"><a class="jira-badge" data-jira-link="dev" href="https://ambassadors.atlassian.net/browse/POST-1641" target="_blank" rel="noopener" aria-label="Jira ticket POST-1641 (opens Jira in a new tab)">Jira ticket: POST-1641<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><span class="jira-status" data-jira="dev" data-cat="done" title="Dev status: POST-1641 in Jira">Dev: Done</span></span><span class="jira-row" data-jira-row="design"><a class="jira-badge" data-jira-link="design" href="https://ambassadors.atlassian.net/browse/POST-1972" target="_blank" rel="noopener" aria-label="Design ticket POST-1972 (opens Jira in a new tab)">Design ticket: POST-1972<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10 14"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><span class="jira-status" data-jira="design" data-cat="done" title="Design status: POST-1972 Design and prototype">Design: Done</span></span></span></div>
 </header>
 <aside class="side" aria-label="Prototype settings">
+  <section><h6>Device</h6>
+    <div class="seg seg-col" id="deviceSeg" role="group" aria-label="Device">
+      <button data-device="desktop" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Desktop</button>
+      <button data-device="mobile" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mobile</button>
+    </div></section>
   <section><div class="ci-head"><h6>Code inspect</h6>
     <button class="sw-row" id="inspectSw" role="switch" aria-checked="false" aria-label="Inspect on hover"><span class="sw-track"><i></i></span></button></div></section>
-  <section><h6>Browser</h6>
+  <section id="browserSec" hidden><h6>Browser</h6>
     <p style="margin:0 0 10px">Changes the native location prompt and browser UI.</p>
     <div class="seg seg-col" id="browserSeg">
       <button data-browser="chrome" aria-pressed="true">Chrome</button>
@@ -1277,6 +1298,10 @@ function refreshOptions(){
   ul.querySelectorAll('li[data-loc],li[data-empty]').forEach(li=>li.remove());
   const btn=ul.querySelector('button'); btn.insertAdjacentHTML('beforebegin',MenuOptions());
 }
+/* ==========================================================================
+   THIS IS WHAT HAS BEEN ADDED: THE "NEAR YOU" ROW, ABOVE "NEWLY ADDED".
+   EVERYTHING ELSE ON THE HOMEPAGE IS THE LIVE ATGTICKETS.COM PAGE, UNCHANGED.
+   ========================================================================== */
 function NearYou(){
   const set=S.sel.length>0;
   const loading=S.geo!=='idle';
@@ -1341,7 +1366,8 @@ function Footer(){
    <nav><a data-act="oos">Your Privacy Choices</a><a data-act="oos">Terms</a><a data-act="oos">Privacy</a><a data-act="oos">Cookies</a></nav></div></footer>`;
 }
 function Home(){
-  return LIVE.home.replace('<!--NEARYOU-->',NY_WRAP(NearYou()));
+  /* THIS IS WHAT HAS BEEN ADDED: THE "NEAR YOU" ROW, ABOVE "NEWLY ADDED" */
+  return LIVE.home.replace('<!--NEARYOU-->','<!-- THIS IS WHAT HAS BEEN ADDED: THE "NEAR YOU" ROW, ABOVE "NEWLY ADDED" -->'+NY_WRAP(NearYou()));
 }
 
 /* ---------- SRP ---------- */
@@ -1563,9 +1589,9 @@ window.addEventListener('resize',()=>{fit();positionPopovers();});
 stage.addEventListener('scroll',()=>{stage.scrollTop=0;stage.scrollLeft=0;});
 function renderStatus(){
   const p=S.perm, cls=p==='denied'?'bad':p==='prompt'?'ask':'ok';
-  const src=S.sel.length?(S.source==='geo'?'from device location':'chosen manually'):'not set';
+  const src=S.sel.length?(S.source==='geo'?'Cloudflare IP geolocation':'chosen manually'):'not set';
   const dev=S.simLoc;
-  document.getElementById('status').innerHTML=`<div class="chip ${dev?'ok':''}"><i></i>Device location: <b>${dev?esc(dev):'Not set'}</b>${dev?'<br><span style="opacity:.6;margin-left:13px">shared by the browser</span>':''}</div><div class="chip ${cls}"><i></i>Location permission: <b>${permLabel()}</b></div><div class="chip"><i style="background:${S.sel.length?'#5a00ff':'#9ca3af'}"></i>Near you: <b>${S.sel.length?esc(S.sel.join(', ')):'not set'}</b>${S.sel.length?`<br><span style="opacity:.6;margin-left:13px">${src}</span>`:''}</div><div class="chip"><i style="background:#9ca3af"></i>Page: <b>${S.page==='home'?'Homepage':'What’s on near you'}</b></div>`;
+  document.getElementById('status').innerHTML=`<div class="chip"><i style="background:${S.sel.length?'#5a00ff':'#9ca3af'}"></i>Near you: <b>${S.sel.length?esc(S.sel.join(', ')):'not set'}</b>${S.sel.length?`<br><span style="opacity:.6;margin-left:13px">${src}</span>`:''}</div>`;   /* only the Near you chip is shown; device location, permission and page chips are hidden */
   document.querySelectorAll('#btnModeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.btnMode));
   document.getElementById('btnModeSec').classList.toggle('dim',S.browser!=='chrome');
   document.getElementById('btnModeNote').textContent=S.browser!=='chrome'?'Only Chrome 144+ has the <geolocation> button. '+({safari:'Safari',firefox:'Firefox',edge:'Edge'}[S.browser])+' gets the standard pin, which can’t reopen a blocked prompt.':'Chrome draws its own “Use location” button. If the user blocked location, tapping it opens Chrome’s recovery prompt on the page. Prompt shown here is illustrative – check it on Chrome 144+.';
@@ -2316,6 +2342,8 @@ function build(el){
     const add=(e,cc)=>{ if(cc.lib!=='MUI'||!/^[A-Za-z]+$/.test(cc.name)||seen.has(cc.name)) return; const first=!names.length; seen.add(cc.name); names.push({name:cc.name,mods:first?cc.mods:cc.mods.filter(m=>/^(primary|secondary|tertiary|size(Small|Medium|Large))$/.test(m)),via:first?cc.via:[]}); };
     if(muiName) add(el,c.lib==='MUI'?c:mc);
     if(fgEl&&c.fig&&!LAYERS.has(c.fig.name)){ const all=fgEl.querySelectorAll('*'); if(all.length<=150){ add(fgEl,comp(fgEl)); all.forEach(e=>{ const cc=comp(e); if(cc.lib==='MUI'&&!GENERIC.has(cc.name)) add(e,cc); }); } }
+    /* Backdrop React component (the design-system wrapper), listed between Figma and MUI */
+    if(L.sb){ const rn=L.sbn||L.sb.split('/docs/')[1].replace('--docs',''); const ri=fgRows.findIndex(r=>r[0]==='In Figma')+1; fgRows.splice(ri,0,['In React','<div class="fgname">'+lnk(L.sb,'<'+rn+' />')+'</div><div class="fgmeta">Backdrop</div>']); }
     if(names.length){
       const mhtml=names.map(n=>{
         const url=(n.name===muiName&&L.mui)||('https://mui.com/material-ui/api/'+n.name.replace(/([a-z0-9])([A-Z])/g,'$1-$2').toLowerCase()+'/');
@@ -2323,7 +2351,7 @@ function build(el){
       }).join('');
       fgRows.push(['In MUI',mhtml]);
     }
-    if(L.sb) fgRows.push(['In Storybook','<div class="fgname">'+lnk(L.sb,L.sbn||L.sb.split('/docs/')[1].replace('--docs',''))+'</div>']);
+    /* the Backdrop React row above already links to Storybook, so no separate Storybook row */
   }
   const fgHtml=fgRows.length?'<div class="grp fg"><h6>'+(c.icon?'Icon':'Component links')+'</h6><div class="gb">'+fgRows.map(r=>'<div class="rw"><div class="k">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>').join('')+'</div>'+(c.icon?'':'<div class="lockrow"><span class="lockhint">'+(locked?'Locked · press L or Esc to release':'Press L to lock and click links')+'</span></div>')+'</div>':'';
       /* CSS rows grouped by what they describe */
@@ -2403,6 +2431,23 @@ try{ if(localStorage.getItem('proto.codeInspect')!=='0') setOn(true); }catch(e){
 })();
 
 render();
+
+/* Jira status badges: read jira-status.json (kept up to date from Jira) and fall back to the values in the markup */
+(function(){
+  const CAT={new:'new',indeterminate:'indeterminate',done:'done'};
+  function paint(d){
+    [['dev','Dev'],['design','Design']].forEach(([k,label])=>{
+      const t=d&&d[k]; if(k==='design'&&d&&d.design===null) document.querySelectorAll('[data-jira-row="design"]').forEach(r=>r.hidden=true);   /* no design sub-task: hide the row */
+      if(!t||!t.status) return;
+      document.querySelectorAll('[data-jira-link="'+k+'"]').forEach(a=>{ if(a.firstChild) a.firstChild.nodeValue=(k==='dev'?'Jira':label)+' ticket: '+t.key; a.href='https://ambassadors.atlassian.net/browse/'+t.key; });
+      document.querySelectorAll('.jira-status[data-jira="'+k+'"]').forEach(el=>{
+        el.textContent=label+': '+t.status; el.dataset.cat=/^blocked$/i.test(t.status)?'blocked':(CAT[t.category]||'new');
+        el.title=label+' status: '+t.key+' in Jira'+(d.updated?' (updated '+d.updated.slice(0,10)+')':'');
+      });
+    });
+  }
+  try{ fetch('jira-status.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(paint).catch(()=>{}); }catch(e){}
+})();
 </script>
 </body>
 </html>
